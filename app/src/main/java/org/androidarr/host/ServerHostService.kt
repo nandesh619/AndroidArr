@@ -13,12 +13,19 @@ class ServerHostService : Service() {
         super.onCreate()
         createChannel()
         startForeground(NOTIFICATION_ID, buildNotification())
+        getSharedPreferences(STATE_PREFS, MODE_PRIVATE)
+            .edit().putBoolean(STATE_RUNNING, true).apply()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        // Deliberately does not claim that any media service is running.
-        // ProcessSupervisor will be connected here after runtime/bootstrap work.
+        // This keeps the AndroidArr host process alive. It does not start media services.
         return START_STICKY
+    }
+
+    override fun onDestroy() {
+        getSharedPreferences(STATE_PREFS, MODE_PRIVATE)
+            .edit().putBoolean(STATE_RUNNING, false).apply()
+        super.onDestroy()
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -44,12 +51,14 @@ class ServerHostService : Service() {
         return builder
             .setSmallIcon(android.R.drawable.stat_sys_upload_done)
             .setContentTitle("AndroidArr host active")
-            .setContentText("Service runtime is not installed yet")
+            .setContentText("Host active; service runtimes are not installed")
             .setOngoing(true)
             .build()
     }
 
     companion object {
+        const val STATE_PREFS = "androidarr_host_state"
+        const val STATE_RUNNING = "running"
         private const val CHANNEL_ID = "androidarr_host"
         private const val NOTIFICATION_ID = 4101
     }
