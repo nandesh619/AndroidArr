@@ -21,6 +21,10 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
       - name: Install NDK
@@ -35,7 +39,7 @@ jobs:
           file app/src/main/jniLibs/arm64-v8a/libexecprobe.so
           readelf -h app/src/main/jniLibs/arm64-v8a/libexecprobe.so
       - name: Build modern and legacy APKs
-        run: ./gradlew --no-daemon assembleModernDebug assembleLegacy28Debug
+        run: gradle --no-daemon assembleModernDebug assembleLegacy28Debug
       - name: Upload APKs
         uses: actions/upload-artifact@v4
         with:
