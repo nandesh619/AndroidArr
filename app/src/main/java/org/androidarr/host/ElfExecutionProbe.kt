@@ -2,7 +2,6 @@ package org.androidarr.host
 
 import android.content.Context
 import android.os.Build
-import android.system.Os
 import java.io.File
 import java.util.concurrent.TimeUnit
 
@@ -13,7 +12,7 @@ object ElfExecutionProbe {
         appendLine("Target SDK: ${context.applicationInfo.targetSdkVersion}")
         appendLine("ABI: ${Build.SUPPORTED_ABIS.joinToString()}")
         appendLine("64-bit process: ${android.os.Process.is64Bit()}")
-        appendLine("SELinux: ${runCatching { Os.getenforce().toString() }.getOrDefault("unavailable")}")
+        appendLine("nativeLibraryDir: ${context.applicationInfo.nativeLibraryDir}")
         val packaged = File(context.applicationInfo.nativeLibraryDir, "libexecprobe.so")
         appendLine(execute("Packaged native-library directory", packaged))
         if (packaged.isFile) {
