@@ -33,7 +33,16 @@ The service binaries/runtimes are not bundled yet. The first runnable proof of c
 
 ## Build
 
-Open this directory in Android Studio and build the `app` module. The Gradle wrapper is not included in this scaffold; Android Studio can generate it, or run `gradle wrapper` with Gradle installed.
+The GitHub Actions workflow at `.github/workflows/android-ci.yml` builds the debug APK on pushes, pull requests, and manual dispatch. It uses JDK 17, Android SDK 35, and Gradle 8.11.1. Because the Gradle wrapper JAR was not present in the original scaffold, CI currently provisions Gradle and generates the wrapper before building.
+
+To build locally with Gradle 8.11.1 installed:
+
+```bash
+gradle wrapper --gradle-version 8.11.1 --distribution-type bin
+./gradlew --no-daemon :app:assembleDebug
+```
+
+The CI artifact is named `androidarr-debug-apk` and is retained for 14 days. This is a debug APK for testing, not a signed release.
 
 ## Design rules
 
@@ -69,6 +78,7 @@ app-private/
 
 - [x] Establish Android app and host-service skeleton
 - [x] Define service catalogue and process boundary
+- [x] Add GitHub Actions debug APK build pipeline
 - [ ] Add signed, checksum-verified runtime bootstrap
 - [ ] Radarr ARM64/Bionic proof of concept
 - [ ] Transmission install and RPC integration
