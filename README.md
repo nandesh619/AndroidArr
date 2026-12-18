@@ -14,6 +14,10 @@ Included services:
 
 qBittorrent is intentionally out of scope for this first implementation.
 
+## Architecture direction
+
+Fishbowl is now the selected upstream Android execution and service-hosting foundation. See [the architecture decision](docs/ARCHITECTURE_FISHBOWL.md) for the reviewed source snapshot, selected service scope, GPLv3 obligations, and integration plan. The current AndroidArr scaffold is not yet the integrated Fishbowl-based build.
+
 ## Current status
 
 This is the **foundation scaffold**, not a working server APK yet. It contains:
